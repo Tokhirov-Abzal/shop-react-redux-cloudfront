@@ -14,7 +14,7 @@ export function useAvailableProducts() {
     "available-products",
     async () => {
       const res = await axios.get<ApiResoponse>(`${API_PATHS.bff}/products`);
-      console.log(res.data.body);
+
       if (!res.data.body) {
         return [];
       }
@@ -36,10 +36,14 @@ export function useAvailableProduct(id?: string) {
   return useQuery<AvailableProduct, AxiosError>(
     ["product", { id }],
     async () => {
-      const res = await axios.get<AvailableProduct>(
-        `${API_PATHS.bff}/product/${id}`
+      const res = await axios.get<ApiResoponse>(
+        `${API_PATHS.bff}/products/${id}`
       );
-      return res.data;
+      if (!res.data.body) {
+        return {} as AvailableProduct;
+      }
+      const rest = JSON.parse(res.data.body).data as AvailableProduct;
+      return rest;
     },
     { enabled: !!id }
   );
