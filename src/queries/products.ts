@@ -4,14 +4,22 @@ import { AvailableProduct } from "~/models/Product";
 import { useQuery, useQueryClient, useMutation } from "react-query";
 import React from "react";
 
+type ApiResoponse = {
+  statusCode: number;
+  body: string;
+};
+
 export function useAvailableProducts() {
   return useQuery<AvailableProduct[], AxiosError>(
     "available-products",
     async () => {
-      const res = await axios.get<AvailableProduct[]>(
-        `${API_PATHS.bff}/product/available`
-      );
-      return res.data;
+      const res = await axios.get<ApiResoponse>(`${API_PATHS.bff}/products`);
+      console.log(res.data.body);
+      if (!res.data.body) {
+        return [];
+      }
+      const rest = JSON.parse(res.data.body).data as AvailableProduct[];
+      return rest;
     }
   );
 }
