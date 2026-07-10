@@ -69,3 +69,11 @@ Combination of `cloudfront:setup` and `cloudfront:build:deploy` commands with or
 ### `serverless:remove`
 
 Remove an entire stack configured in `serverless.yml` via CloudFormation.
+
+### `S3 Bucket link`
+
+https://aws-epam-shop-bucket-712103339137-eu-central-1.s3.eu-central-1.amazonaws.com/index.html
+
+### `CloudFront link`
+
+https://d294pnp7m0n9ld.cloudfront.net/
